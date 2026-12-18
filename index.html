@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paloju Vishwakanth Chary</title>
+<meta name="claude:search" content="Professional portfolio website of a computer science fresher building Claude AI agent projects: a customer support agent, an agent evaluation system and a coding agent. Has project status, a twelve-week build plan, skills, education, a data analytics certificate and contact details. Also called a developer portfolio or personal site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky name bar, split hero (intro + live agent trace), ruled project rows, plan timeline, skills and background panels, contact band. */
+:root {
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --fg: #14212b;
+  --muted: #55646f;
+  --line: #d5dde3;
+  --accent: #0b6b6b;
+  --accent-fg: #ffffff;
+  --accent-soft: #dcefee;
+  --warn: #8a5a00;
+  --warn-soft: #f8ecd0;
+  --code-bg: #14212b;
+  --code-fg: #d9e6ec;
+  --code-dim: #8fa3b0;
+  --code-hl: #7fd6cd;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a21; --surface: #15252e; --fg: #e6eef2; --muted: #9db0bb; --line: #263843;
+    --accent: #5cc8c0; --accent-fg: #08201f; --accent-soft: #163a3d; --warn: #f0c26a; --warn-soft: #3a2f14;
+    --code-bg: #091217; --code-fg: #d9e6ec; --code-dim: #7b909d; --code-hl: #7fd6cd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a21; --surface: #15252e; --fg: #e6eef2; --muted: #9db0bb; --line: #263843;
+  --accent: #5cc8c0; --accent-fg: #08201f; --accent-soft: #163a3d; --warn: #f0c26a; --warn-soft: #3a2f14;
+  --code-bg: #091217; --code-fg: #d9e6ec; --code-dim: #7b909d; --code-hl: #7fd6cd;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 960px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+.label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 700; color: var(--fg); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--accent); }
+
+main { display: flex; flex-direction: column; }
+.band { padding-block: 56px; }
+.band + .band { border-top: 1px solid var(--line); }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+.hero-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.hero-copy .lede { max-width: 56ch; color: var(--muted); font-size: 1.08rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 4px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { color: var(--accent); }
+.terminal { min-width: 0; }
+.trace { background: var(--code-bg); color: var(--code-fg); border-radius: 6px; padding: 16px 18px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.75; overflow-x: auto; margin: 0; }
+.trace .dim { color: var(--code-dim); }
+.trace .hl { color: var(--code-hl); }
+.note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+.projects { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.project { display: grid; grid-template-columns: 1fr; gap: 12px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.project-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.project p { color: var(--muted); max-width: 64ch; }
+.status { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+.status.building { background: var(--accent-soft); color: var(--accent); }
+.status.planned { background: var(--warn-soft); color: var(--warn); }
+.meta { margin: 0; display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 0.9rem; }
+.meta div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.meta dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); min-width: 92px; padding-top: 2px; }
+.meta dd { margin: 0; min-width: 0; flex: 1 1 200px; }
+.pending { color: var(--muted); font-style: italic; }
+
+.timeline { border-left: 2px solid var(--line); margin-left: 4px; }
+.step { padding: 0 0 20px 18px; position: relative; }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.step b { font-family: var(--font-mono); font-weight: 500; font-size: 0.8rem; color: var(--accent); display: block; }
+.step span { color: var(--muted); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel .when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.panel ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.about { max-width: 64ch; color: var(--muted); }
+.about p + p { margin-top: 12px; }
+
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.contact-item { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.contact-item .label { display: block; margin-bottom: 4px; }
+footer { padding-block: 28px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+@media (min-width: 780px) {
+  .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 48px; }
+  .meta { grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+
+<header class="bar gutter">
+  <div class="inner">
+    <a class="brand" href="#top">Vishwakanth Chary</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#plan">Plan</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band gutter">
+    <div class="inner hero-grid">
+      <div class="hero-copy">
+        <p class="label">Computer science fresher · B.Tech 2024</p>
+        <h1>Paloju Vishwakanth Chary</h1>
+        <p class="lede">I build AI agents with the Claude API: programs that answer questions and also take actions through tools. Three projects are in progress, and each one is measured against a test set so the results can be checked.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See the projects</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="terminal">
+        <pre class="trace" aria-label="Example of an agent tool call trace"><span class="dim">customer</span>  Where is my order A-1042?
+<span class="dim">agent</span>     <span class="hl">get_order_status</span>(order_id="A-1042")
+<span class="dim">tool</span>      {"status": "shipped", "eta": "2 days"}
+<span class="dim">agent</span>     Your order shipped and should
+          arrive in 2 days.</pre>
+        <p class="note">Illustrative trace of the support agent loop I am building. Not real customer data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="projects" aria-labelledby="projects-h">
+    <div class="inner stack">
+      <p class="label">Projects</p>
+      <h2 id="projects-h">Three agents, built in order</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-head"><h3>Customer support agent</h3><span class="status building">Building now</span></div>
+          <p>Answers questions from company documents, checks orders and handles refunds through tool calls, and hands the chat to a human when it is unsure.</p>
+          <dl class="meta">
+            <div><dt>Stack</dt><dd>Claude API, Python, retrieval, tool use</dd></div>
+            <div><dt>Measure</dt><dd>Share of 50 test questions answered correctly</dd></div>
+            <div><dt>Result</dt><dd class="pending">Not measured yet</dd></div>
+            <div><dt>Code</dt><dd class="pending">GitHub link added when published</dd></div>
+          </dl>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>Agent evaluation system</h3><span class="status planned">Planned</span></div>
+          <p>Runs a set of test questions against an agent, scores each answer automatically, and tracks accuracy as prompts and tools change.</p>
+          <dl class="meta">
+            <div><dt>Stack</dt><dd>Claude API, Python, JSON test files</dd></div>
+            <div><dt>Measure</dt><dd>Accuracy before and after each prompt change</dd></div>
+            <div><dt>Result</dt><dd class="pending">Not measured yet</dd></div>
+            <div><dt>Code</dt><dd class="pending">GitHub link added when published</dd></div>
+          </dl>
+        </article>
+        <article class="project">
+          <div class="project-head"><h3>Coding agent</h3><span class="status planned">Planned</span></div>
+          <p>Reads a GitHub issue, edits the code, runs the tests, and opens a pull request for review.</p>
+          <dl class="meta">
+            <div><dt>Stack</dt><dd>Claude API, GitHub API, Python</dd></div>
+            <div><dt>Measure</dt><dd>Issues resolved out of a fixed test set</dd></div>
+            <div><dt>Result</dt><dd class="pending">Not measured yet</dd></div>
+            <div><dt>Code</dt><dd class="pending">GitHub link added when published</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="plan" aria-labelledby="plan-h">
+    <div class="inner stack">
+      <p class="label">Build plan</p>
+      <h2 id="plan-h">Twelve weeks, each project feeds the next</h2>
+      <div class="timeline">
+        <div class="step"><b>Weeks 1–4</b><span>Support agent: API basics, order tool, document retrieval, refunds, 50 test questions.</span></div>
+        <div class="step"><b>Weeks 5–7</b><span>Evaluation system: score the support agent automatically and show accuracy improving.</span></div>
+        <div class="step"><b>Weeks 8–12</b><span>Coding agent: issue to pull request, measured with the evaluation system.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="about" aria-labelledby="about-h">
+    <div class="inner stack">
+      <p class="label">About</p>
+      <h2 id="about-h">Background and skills</h2>
+      <div class="about">
+        <p>I graduated in 2024 with a B.Tech in computer science and completed a Data Analytics course at AccioJob. I am now focused on one goal: an entry-level role where I build and test AI agents with Claude.</p>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>B.Tech, Computer Science</h3>
+          <span class="when">Graduated 2024</span>
+          <p class="pending">College name and CGPA to be added</p>
+        </div>
+        <div class="panel">
+          <h3>Data Analytics course</h3>
+          <span class="when">AccioJob · Dec 2025 – Jul 2026</span>
+          <p class="about">Certificate of completion.</p>
+        </div>
+        <div class="panel">
+          <h3>Learning through the projects</h3>
+          <div class="chips">
+            <span class="chip">Claude API</span><span class="chip">Prompt engineering</span><span class="chip">Tool use</span><span class="chip">Retrieval</span><span class="chip">Agent evaluation</span><span class="chip">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gutter" id="contact" aria-labelledby="contact-h">
+    <div class="inner stack">
+      <p class="label">Contact</p>
+      <h2 id="contact-h">Open to entry-level roles</h2>
+      <div class="contact-list">
+        <div class="contact-item"><span class="label">Email</span><span class="pending">[add email]</span></div>
+        <div class="contact-item"><span class="label">LinkedIn</span><span class="pending">[add LinkedIn link]</span></div>
+        <div class="contact-item"><span class="label">GitHub</span><span class="pending">[add GitHub link]</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter">
+  <div class="inner">Projects marked building or planned are not finished. Results appear only after they are measured.</div>
+</footer>
+
+</body>
+</html>
